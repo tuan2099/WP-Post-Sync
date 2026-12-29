@@ -23,7 +23,7 @@ $staging  = $dist . '/' . $slug;
 // Files/dirs that must NEVER be shipped.
 $exclude = array(
 	'.git', '.github', '.gitignore', '.distignore', '.editorconfig',
-	'build', 'dist', 'node_modules', 'tests', 'test',
+	'build', 'dist', 'node_modules', 'tests', 'test', 'license-server',
 	'.DS_Store', 'Thumbs.db', 'composer.json', 'composer.lock',
 	'package.json', 'package-lock.json', 'phpcs.xml', 'phpcs.xml.dist',
 	'README.md', // keep readme.txt for WP, drop the GitHub one

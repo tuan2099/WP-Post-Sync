@@ -6,6 +6,7 @@
 .editorconfig
 build
 dist
+license-server
 node_modules
 tests
 composer.json
