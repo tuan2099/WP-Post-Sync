@@ -380,6 +380,8 @@ class WPPS_Settings {
 
 	public function render_meta_box( $post ) {
 		wp_nonce_field( 'wpps_meta', 'wpps_meta_nonce' );
+		echo '<input type="hidden" name="wpps_meta_submitted" value="1">';
+		$s         = $this->get();
 		$exclude   = get_post_meta( $post->ID, '_wpps_exclude', true );
 		$last      = get_post_meta( $post->ID, '_wpps_last_sync', true );
 		$remote    = get_post_meta( $post->ID, WPPS_META_REMOTE, true );
@@ -391,6 +393,30 @@ class WPPS_Settings {
 			<label><input type="checkbox" name="wpps_hub_hidden" value="1" <?php checked( $hub_hidden ); ?>> <strong>Chỉ hiển thị trên site đích</strong> (ẩn ở hub)</label>
 			<span class="description" style="display:block;margin-top:4px;">Bài vẫn được đẩy sang site đích, nhưng không hiện ở trang chủ / chuyên mục / tìm kiếm / feed của site này.</span>
 		</p>
+		<?php
+		// Per-post destination selection.
+		$all_dests = array_filter(
+			(array) ( $s['destinations'] ?? array() ),
+			static function ( $d ) {
+				return ! empty( $d['enabled'] ) && ! empty( $d['url'] );
+			}
+		);
+		$chosen = get_post_meta( $post->ID, '_wpps_targets', true );
+		$has_sel = is_array( $chosen );
+		if ( $all_dests ) :
+			?>
+			<div style="padding-top:6px;border-top:1px solid #eee;margin-top:6px;">
+				<strong>Đẩy sang site:</strong>
+				<span class="description" style="display:block;margin:2px 0 6px;">Bỏ trống = tất cả site bên dưới.</span>
+				<?php foreach ( $all_dests as $d ) : ?>
+					<label style="display:block;">
+						<input type="checkbox" name="wpps_targets[]" value="<?php echo esc_attr( $d['id'] ); ?>"
+							<?php checked( ! $has_sel || in_array( (string) $d['id'], array_map( 'strval', $chosen ), true ) ); ?>>
+						<?php echo esc_html( $d['label'] ); ?>
+					</label>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
 		<?php if ( $last ) : ?>
 			<p>Lần sync cuối: <strong><?php echo esc_html( $last ); ?></strong></p>
 		<?php endif; ?>
@@ -420,5 +446,19 @@ class WPPS_Settings {
 		}
 
 		WPPS_Visibility::save( $post_id, ! empty( $_POST['wpps_hub_hidden'] ) );
+
+		// Per-post destination targets. Only store valid, configured destination ids.
+		if ( isset( $_POST['wpps_meta_submitted'] ) || isset( $_POST['wpps_targets'] ) ) {
+			$s        = $this->get();
+			$valid    = array();
+			foreach ( (array) ( $s['destinations'] ?? array() ) as $d ) {
+				if ( ! empty( $d['id'] ) ) {
+					$valid[] = (string) $d['id'];
+				}
+			}
+			$posted = isset( $_POST['wpps_targets'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['wpps_targets'] ) ) : array();
+			$targets = array_values( array_intersect( $valid, $posted ) );
+			update_post_meta( $post_id, '_wpps_targets', $targets );
+		}
 	}
 }

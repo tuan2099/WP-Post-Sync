@@ -32,6 +32,66 @@ class WPPS_Sync {
 
 		// Manual re-sync from the post list / meta box.
 		add_action( 'admin_post_wpps_manual_sync', array( $this, 'handle_manual_sync' ) );
+
+		// Bulk action "Đồng bộ (WP Post Sync)" on post list tables.
+		add_action( 'admin_init', array( $this, 'register_bulk_actions' ) );
+		add_action( 'admin_notices', array( $this, 'bulk_notice' ) );
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Bulk sync                                                           */
+	/* ------------------------------------------------------------------ */
+
+	public function register_bulk_actions() {
+		$post_types = ! empty( $this->settings['post_types'] ) ? $this->settings['post_types'] : array( 'post' );
+		foreach ( (array) $post_types as $pt ) {
+			add_filter( 'bulk_actions-edit-' . $pt, array( $this, 'add_bulk_action' ) );
+			add_filter( 'handle_bulk_actions-edit-' . $pt, array( $this, 'handle_bulk_action' ), 10, 3 );
+		}
+	}
+
+	public function add_bulk_action( $actions ) {
+		$actions['wpps_sync'] = 'Đồng bộ (WP Post Sync)';
+		return $actions;
+	}
+
+	/**
+	 * Handle the bulk action. WordPress already verified the list-table nonce.
+	 */
+	public function handle_bulk_action( $redirect, $doaction, $post_ids ) {
+		if ( 'wpps_sync' !== $doaction ) {
+			return $redirect;
+		}
+		if ( ! WPPS_License::is_active() ) {
+			return add_query_arg( 'wpps_bulk_err', 'license', $redirect );
+		}
+		$done = 0;
+		foreach ( (array) $post_ids as $pid ) {
+			$pid = (int) $pid;
+			if ( ! current_user_can( 'edit_post', $pid ) ) {
+				continue;
+			}
+			if ( 'publish' !== get_post_status( $pid ) ) {
+				continue; // only sync published posts
+			}
+			$this->run_sync( $pid );
+			$done++;
+		}
+		return add_query_arg( 'wpps_bulk_done', $done, $redirect );
+	}
+
+	public function bulk_notice() {
+		if ( isset( $_GET['wpps_bulk_err'] ) && 'license' === $_GET['wpps_bulk_err'] ) {
+			echo '<div class="notice notice-error is-dismissible"><p>WP Post Sync: license chưa kích hoạt — không thể đồng bộ.</p></div>';
+			return;
+		}
+		if ( isset( $_GET['wpps_bulk_done'] ) ) {
+			$n = (int) $_GET['wpps_bulk_done'];
+			printf(
+				'<div class="notice notice-success is-dismissible"><p>WP Post Sync: đã đồng bộ %d bài. Xem chi tiết ở Settings → WP Post Sync → Nhật ký.</p></div>',
+				$n
+			);
+		}
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -131,7 +191,17 @@ class WPPS_Sync {
 
 		$rest_base = $this->rest_base_for( $post->post_type );
 
+		// Per-post target selection: if set, only push to those destinations.
+		$targets = get_post_meta( $post_id, '_wpps_targets', true );
+		// Empty / unset => all enabled destinations.
+		$targets = ( is_array( $targets ) && $targets ) ? array_map( 'strval', $targets ) : null;
+
+		$pushed_any = false;
 		foreach ( $this->enabled_destinations() as $dest ) {
+			if ( null !== $targets && ! in_array( (string) $dest['id'], $targets, true ) ) {
+				continue; // this destination not selected for this post
+			}
+			$pushed_any = true;
 			$client = $this->client_for( $dest );
 
 			$payload = $this->build_payload( $post, $client, $dest );
@@ -164,6 +234,11 @@ class WPPS_Sync {
 				'success',
 				array( 'post' => $post_id )
 			);
+		}
+
+		if ( ! $pushed_any ) {
+			WPPS_Logger::log( 'Không có site đích nào được chọn cho bài này.', 'error', array( 'post' => $post_id ) );
+			return;
 		}
 
 		update_post_meta( $post_id, WPPS_META_REMOTE, $remote_map );

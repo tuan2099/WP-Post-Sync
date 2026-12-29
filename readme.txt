@@ -3,7 +3,7 @@ Contributors: you
 Tags: sync, multisite, rest-api, crosspost, custom-post-type
 Requires at least: 5.6
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 
 Đăng bài 1 nơi (HUB) → tự động đẩy sang nhiều site WordPress khác (push 1 chiều) qua REST API.
