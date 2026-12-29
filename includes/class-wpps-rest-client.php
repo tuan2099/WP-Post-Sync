@@ -1,5 +1,15 @@
 <?php
 /**
+ * Part of WP Post Sync.
+ *
+ * @package   WP_Post_Sync
+ * @author    Agilesoft <https://agilesoft.vn/>
+ * @copyright 2026 Agilesoft (https://agilesoft.vn/)
+ * @license   GPL-2.0-or-later
+ */
+
+/**
+
  * Thin REST client for a single destination site.
  */
 

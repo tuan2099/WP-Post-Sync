@@ -1,5 +1,15 @@
 <?php
 /**
+ * Part of WP Post Sync.
+ *
+ * @package   WP_Post_Sync
+ * @author    Agilesoft <https://agilesoft.vn/>
+ * @copyright 2026 Agilesoft (https://agilesoft.vn/)
+ * @license   GPL-2.0-or-later
+ */
+
+/**
+
  * License manager: domain-locked key activation against a remote license server.
  *
  * The license server URL is defined by the constant WPPS_LICENSE_API (override in

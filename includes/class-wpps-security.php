@@ -1,5 +1,15 @@
 <?php
 /**
+ * Part of WP Post Sync.
+ *
+ * @package   WP_Post_Sync
+ * @author    Agilesoft <https://agilesoft.vn/>
+ * @copyright 2026 Agilesoft (https://agilesoft.vn/)
+ * @license   GPL-2.0-or-later
+ */
+
+/**
+
  * Security helpers: at-rest encryption for secrets + hardening utilities.
  *
  * Application Passwords for destination sites are stored encrypted (AES-256-GCM

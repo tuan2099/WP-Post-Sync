@@ -1,5 +1,15 @@
 <?php
 /**
+ * Part of WP Post Sync.
+ *
+ * @package   WP_Post_Sync
+ * @author    Agilesoft <https://agilesoft.vn/>
+ * @copyright 2026 Agilesoft (https://agilesoft.vn/)
+ * @license   GPL-2.0-or-later
+ */
+
+/**
+
  * Hide "destination-only" posts from the HUB front-end while still keeping them
  * published (so they sync to destinations) and editable in wp-admin.
  *

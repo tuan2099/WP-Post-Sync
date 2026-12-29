@@ -1,5 +1,15 @@
 <?php
 /**
+ * Part of WP Post Sync.
+ *
+ * @package   WP_Post_Sync
+ * @author    Agilesoft <https://agilesoft.vn/>
+ * @copyright 2026 Agilesoft (https://agilesoft.vn/)
+ * @license   GPL-2.0-or-later
+ */
+
+/**
+
  * Auto-update client: checks the license server for new versions and lets the
  * plugin update from wp-admin. Downloads are gated by the license server (a
  * fresh, short-lived ticket is fetched the moment the user updates).
