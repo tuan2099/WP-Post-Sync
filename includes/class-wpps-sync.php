@@ -39,6 +39,11 @@ class WPPS_Sync {
 	/* ------------------------------------------------------------------ */
 
 	public function on_transition( $new_status, $old_status, $post ) {
+		// Manual mode (default): never auto-push; user must click "Đồng bộ ngay".
+		$mode = ! empty( $this->settings['sync_mode'] ) ? $this->settings['sync_mode'] : 'manual';
+		if ( 'auto' !== $mode ) {
+			return;
+		}
 		if ( 'publish' !== $new_status ) {
 			return;
 		}

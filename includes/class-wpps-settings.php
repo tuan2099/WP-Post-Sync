@@ -99,6 +99,7 @@ class WPPS_Settings {
 		$settings['sync_terms']      = ! empty( $_POST['sync_terms'] ) ? 1 : 0;
 		$settings['default_status']  = sanitize_key( $_POST['default_status'] ?? 'publish' );
 		$settings['content_format']  = ( 'html' === ( $_POST['content_format'] ?? '' ) ) ? 'html' : 'blocks';
+		$settings['sync_mode']       = ( 'auto' === ( $_POST['sync_mode'] ?? '' ) ) ? 'auto' : 'manual';
 
 		update_option( WPPS_OPTION_KEY, $settings );
 
@@ -195,6 +196,20 @@ class WPPS_Settings {
 
 				<h2>Phạm vi đồng bộ</h2>
 				<table class="form-table">
+					<tr>
+						<th scope="row">Chế độ đồng bộ</th>
+						<td>
+							<?php $mode = ! empty( $s['sync_mode'] ) ? $s['sync_mode'] : 'manual'; ?>
+							<label style="display:block;margin-bottom:6px;">
+								<input type="radio" name="sync_mode" value="manual" <?php checked( 'manual', $mode ); ?>>
+								<strong>Thủ công (mặc định)</strong> — không tự đẩy. Chỉ đồng bộ bài nào khi bạn mở bài và bấm nút <em>"Đồng bộ ngay"</em>.
+							</label>
+							<label style="display:block;">
+								<input type="radio" name="sync_mode" value="auto" <?php checked( 'auto', $mode ); ?>>
+								<strong>Tự động</strong> — tự đẩy mỗi khi đăng/cập nhật bài (theo bộ lọc bên dưới).
+							</label>
+						</td>
+					</tr>
 					<tr>
 						<th scope="row">Loại nội dung (post types)</th>
 						<td>

@@ -57,6 +57,7 @@ function wpps_activate() {
 		'sync_terms'      => 1,
 		'default_status'  => 'publish', // status to set on destination
 		'content_format'  => 'blocks',  // blocks | html
+		'sync_mode'       => 'manual',  // manual (chỉ khi bấm nút) | auto (tự đẩy khi publish/update)
 	);
 	if ( false === get_option( WPPS_OPTION_KEY ) ) {
 		add_option( WPPS_OPTION_KEY, $defaults );
