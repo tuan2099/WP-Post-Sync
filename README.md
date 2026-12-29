@@ -70,6 +70,8 @@ define( 'WPPS_LICENSE_API', 'https://your-server.com/wp-json/wpps-license/v1/che
 - Bắt buộc HTTPS cho site đích.
 - `uninstall.php` xoá sạch options, post meta, cron khi gỡ plugin.
 
-## Giấy phép
+## Bản quyền & Giấy phép
 
-Code: **GPLv2-or-later**. Kích hoạt đồng bộ + cập nhật + hỗ trợ cần **license key** trả phí (xem [LICENSE](LICENSE)).
+© 2026 **Agilesoft** — https://agilesoft.vn/
+
+Code: **GPLv2-or-later**. Kích hoạt đồng bộ + cập nhật + hỗ trợ cần **license key** trả phí do Agilesoft cấp (xem [LICENSE](LICENSE)).

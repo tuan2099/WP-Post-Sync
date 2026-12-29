@@ -1,5 +1,5 @@
 === WP Post Sync ===
-Contributors: you
+Contributors: agilesoft
 Tags: sync, multisite, rest-api, crosspost, custom-post-type
 Requires at least: 5.6
 Requires PHP: 7.4

@@ -1,15 +1,18 @@
 <?php
 /**
  * Plugin Name:       WP Post Sync
- * Plugin URI:        https://example.com/wp-post-sync
+ * Plugin URI:        https://agilesoft.vn/
  * Description:        Đăng bài 1 nơi (hub) và tự động đẩy (push 1 chiều) sang nhiều site WordPress khác qua REST API. Hỗ trợ custom post type, sync ảnh/media, category/tag và lọc theo category.
  * Version:           1.0.2
  * Requires at least: 5.6
  * Requires PHP:      7.4
- * Author:            You
+ * Author:            Agilesoft
+ * Author URI:        https://agilesoft.vn/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       wp-post-sync
+ *
+ * Copyright (C) 2026 Agilesoft (https://agilesoft.vn/). All rights reserved.
  *
  * Mô hình: site NÀY là HUB (nơi đăng bài). Các site ĐÍCH chỉ cần bật
  * Application Password cho 1 user có quyền đăng bài. Không cần cài plugin ở site đích.
