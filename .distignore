@@ -1,0 +1,16 @@
+# Paths excluded from the shipped build (mirrors build/build.php $exclude).
+.git
+.github
+.gitignore
+.distignore
+.editorconfig
+build
+dist
+node_modules
+tests
+composer.json
+composer.lock
+package.json
+package-lock.json
+phpcs.xml
+README.md
