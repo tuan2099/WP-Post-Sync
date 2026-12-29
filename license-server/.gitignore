@@ -1,5 +1,0 @@
-# Never commit real config or the database
-config.php
-data/*.sqlite
-data/*.sqlite-wal
-data/*.sqlite-shm
