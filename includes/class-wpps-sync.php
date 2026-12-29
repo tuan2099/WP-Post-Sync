@@ -169,9 +169,19 @@ class WPPS_Sync {
 	 * Build the REST payload for a destination, resolving terms + media.
 	 */
 	private function build_payload( $post, $client, $dest ) {
+		// Content format: 'blocks' keeps raw Gutenberg markup (default);
+		// 'html' renders blocks to plain HTML so destinations without the hub's
+		// block plugins don't crash the editor.
+		$format  = ! empty( $this->settings['content_format'] ) ? $this->settings['content_format'] : 'blocks';
+		$content = $post->post_content;
+		if ( 'html' === $format ) {
+			$content = do_blocks( $content );                     // render blocks -> HTML
+			$content = preg_replace( '/<!--\s*\/?wp:.*?-->/s', '', $content ); // strip any leftover block comments
+		}
+
 		$payload = array(
 			'title'   => $post->post_title,
-			'content' => $post->post_content,
+			'content' => $content,
 			'excerpt' => $post->post_excerpt,
 			'slug'    => $post->post_name,
 			'status'  => ! empty( $this->settings['default_status'] ) ? $this->settings['default_status'] : 'publish',

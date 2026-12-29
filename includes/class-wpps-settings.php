@@ -98,6 +98,7 @@ class WPPS_Settings {
 		$settings['sync_media']      = ! empty( $_POST['sync_media'] ) ? 1 : 0;
 		$settings['sync_terms']      = ! empty( $_POST['sync_terms'] ) ? 1 : 0;
 		$settings['default_status']  = sanitize_key( $_POST['default_status'] ?? 'publish' );
+		$settings['content_format']  = ( 'html' === ( $_POST['content_format'] ?? '' ) ) ? 'html' : 'blocks';
 
 		update_option( WPPS_OPTION_KEY, $settings );
 
@@ -245,6 +246,20 @@ class WPPS_Settings {
 									<option value="<?php echo esc_attr( $k ); ?>" <?php selected( ( $s['default_status'] ?? 'publish' ), $k ); ?>><?php echo esc_html( $v ); ?></option>
 								<?php endforeach; ?>
 							</select>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">Định dạng nội dung</th>
+						<td>
+							<?php $fmt = ! empty( $s['content_format'] ) ? $s['content_format'] : 'blocks'; ?>
+							<label style="display:block;margin-bottom:6px;">
+								<input type="radio" name="content_format" value="blocks" <?php checked( 'blocks', $fmt ); ?>>
+								<strong>Block (giữ nguyên)</strong> — gửi nguyên block Gutenberg. Dùng khi hub và site đích cùng bộ plugin/block.
+							</label>
+							<label style="display:block;">
+								<input type="radio" name="content_format" value="html" <?php checked( 'html', $fmt ); ?>>
+								<strong>HTML thuần (khuyến nghị khi khác plugin)</strong> — render sẵn thành HTML, bỏ block markup. Tránh lỗi "editor has crashed" ở site đích khi site đích không có block của hub.
+							</label>
 						</td>
 					</tr>
 				</table>

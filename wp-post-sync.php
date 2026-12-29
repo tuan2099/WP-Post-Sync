@@ -56,6 +56,7 @@ function wpps_activate() {
 		'sync_media'      => 1,
 		'sync_terms'      => 1,
 		'default_status'  => 'publish', // status to set on destination
+		'content_format'  => 'blocks',  // blocks | html
 	);
 	if ( false === get_option( WPPS_OPTION_KEY ) ) {
 		add_option( WPPS_OPTION_KEY, $defaults );
