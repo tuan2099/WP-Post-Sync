@@ -3,7 +3,7 @@
  * Plugin Name:       WP Post Sync
  * Plugin URI:        https://example.com/wp-post-sync
  * Description:        Đăng bài 1 nơi (hub) và tự động đẩy (push 1 chiều) sang nhiều site WordPress khác qua REST API. Hỗ trợ custom post type, sync ảnh/media, category/tag và lọc theo category.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 5.6
  * Requires PHP:      7.4
  * Author:            You
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WPPS_VERSION', '1.0.0' );
+define( 'WPPS_VERSION', '1.0.1' );
 define( 'WPPS_FILE', __FILE__ );
 define( 'WPPS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WPPS_URL', plugin_dir_url( __FILE__ ) );
